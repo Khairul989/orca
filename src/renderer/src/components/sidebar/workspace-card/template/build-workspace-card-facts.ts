@@ -139,7 +139,9 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
         card.runtimeHostId !== card.lineOwnerHostId &&
         !card.isRuntimeDisconnected
           ? card.runtimeHostLabel
-          : null
+          : null,
+      calmList: card.calmList,
+      calmSleeping: card.calmSleeping
     },
     options: {
       style: card.newCardStyleV2

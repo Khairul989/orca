@@ -1,0 +1,115 @@
+/* Calm sidebar look (fork-only): one-line rows on a soft project tray, status in the left lane.
+   Everything is scoped to the worktree list's calm attribute so other card styles are untouched. */
+
+[data-worktree-sidebar-look='calm'] [data-worktree-section-tray] {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 3%, transparent);
+}
+
+.dark [data-worktree-sidebar-look='calm'] [data-worktree-section-tray] {
+  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 3.5%, transparent);
+}
+
+[data-worktree-sidebar-look='calm'] [data-worktree-section-tray='continued'] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+[data-worktree-sidebar-look='calm']
+  [data-worktree-card-surface][data-worktree-card-single-line]:not(
+    :has([data-worktree-card-surface])
+  ) {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* Why: 5px padding puts a one-line row's centre at 16px; the elbow must meet the lane glyph there. */
+[data-worktree-sidebar-look='calm']
+  [data-worktree-lineage-row]:has(> * [data-worktree-card-single-line]) {
+  --worktree-lineage-title-center: 16px;
+}
+
+/* The lane already shows working, sleeping and VM state; the right edge keeps the time. */
+[data-worktree-sidebar-look='calm'] [data-worktree-card-slot='working'],
+[data-worktree-sidebar-look='calm'] [data-worktree-card-slot='monitoring'] {
+  visibility: hidden;
+}
+
+[data-worktree-sidebar-look='calm']
+  [data-worktree-card-surface]
+  span[role='img']:not([data-worktree-card-status-slot] *):has(> .lucide-moon),
+[data-worktree-sidebar-look='calm']
+  [data-worktree-card-surface]
+  [data-worktree-vm-state]:not([data-worktree-card-status-slot] *) {
+  display: none;
+}
+
+/* Needs you / Failed stay as coloured words (still jump buttons), without the filled pill. */
+[data-worktree-sidebar-look='calm'] [data-worktree-card-slot='needs'],
+[data-worktree-sidebar-look='calm'] [data-worktree-card-slot='failed'] {
+  background: transparent;
+  padding-inline: 0;
+  font-weight: 500;
+}
+
+/* Why: one word per row keeps the title readable; Needs you outranks Failed, which shows once expanded. */
+[data-worktree-sidebar-look='calm']
+  :is([data-worktree-card-slot='needs'], [data-worktree-card-pill='needs'])
+  ~ :is([data-worktree-card-slot='failed'], [data-worktree-card-pill='failed']) {
+  display: none;
+}
+
+[data-worktree-sidebar-look='calm'] [data-worktree-card-slot='failed'] .lucide-circle-x {
+  display: none;
+}
+
+/* The child toggle reads as a quiet count; its focus ring is left alone. */
+[data-worktree-sidebar-look='calm'] button[data-worktree-card-identity-indicator][aria-expanded] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding-inline: 4px;
+}
+
+[data-worktree-sidebar-look='calm']
+  button[data-worktree-card-identity-indicator][aria-expanded]:hover {
+  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 8%, transparent);
+}
+
+[data-worktree-sidebar-look='calm']
+  button[data-worktree-card-identity-indicator][aria-expanded]
+  :is(.lucide-workflow, [data-child-worktree-status]) {
+  display: none;
+}
+
+[data-worktree-sidebar-look='calm']
+  button[data-worktree-card-identity-indicator][aria-expanded]
+  .border-l {
+  border-left-width: 0;
+  padding-left: 0;
+}
+
+[data-worktree-sidebar-look='calm'] [data-worktree-lineage-guides] {
+  --worktree-lineage-guide-color: color-mix(
+    in srgb,
+    var(--worktree-sidebar-foreground) 13%,
+    transparent
+  );
+}
+
+/* A pinned group header sits on the same tray as its rows (host cards have no tray). */
+[data-worktree-sidebar-look='calm']
+  [data-worktree-sticky-header-active]:not(:has([data-host-header-action]))::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 4px;
+  z-index: -1;
+  border-radius: 8px 8px 0 0;
+  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 3%, transparent);
+}
+
+.dark
+  [data-worktree-sidebar-look='calm']
+  [data-worktree-sticky-header-active]:not(:has([data-host-header-action]))::before {
+  background: color-mix(in srgb, var(--worktree-sidebar-foreground) 3.5%, transparent);
+}

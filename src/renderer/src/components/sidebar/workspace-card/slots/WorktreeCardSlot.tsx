@@ -126,6 +126,7 @@ export function WorktreeCardTitlePills({
         <SlotJumpTrigger
           key={pill.kind}
           label={slotLabel(pill, t) ?? ''}
+          pill={pill.kind}
           resolveTargets={() => resolveTargets(pill.kind)}
           className="-my-0.5 inline-flex min-w-0 items-center"
         >

@@ -129,6 +129,8 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
   const renderRows = rows
   const { projection, activeFamilyRoots, firstHeaderIndex } = useLineageRowProjection({
     ...rowProps,
+    // Why: calm (v2) groups families on a project tray, so no family band; only the active row is lit.
+    activeWorktreeId: newCardStyleV2 ? null : rowProps.activeWorktreeId,
     newCardStyle,
     newCardStyleV2
   })
@@ -373,6 +375,7 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
   return (
     <div
       data-worktree-sidebar-container
+      data-worktree-sidebar-look={newCardStyleV2 ? 'calm' : undefined}
       data-contextual-tour-target="workspace-list"
       className="relative min-h-0 flex-1"
     >

@@ -101,6 +101,10 @@ export type WorkspaceCardFacts = {
     compactLine: boolean
     /** A line on another paired server than its bot's: that server's name, in place of the host mark. */
     lineHostLabel: string | null
+    /** A row in the workspace list's calm (fork) look. */
+    calmList: boolean
+    /** Calm row whose lane shows the sleep moon, which hides the PR glyph there. */
+    calmSleeping: boolean
   }
   options: {
     style: WorkspaceCardStyle

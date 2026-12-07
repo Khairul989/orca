@@ -118,11 +118,14 @@ export function SlotJumpTrigger({
   resolveTargets,
   label,
   className,
+  pill,
   children
 }: {
   resolveTargets: () => SlotTarget[]
   label: string
   className?: string
+  /** Which pill this trigger wraps, so styles can tell sibling pills apart. */
+  pill?: string
   children: React.ReactNode
 }): React.JSX.Element {
   const [menu, setMenu] = useState<{ sources: SlotTarget[]; openedAt: number } | null>(null)
@@ -146,6 +149,7 @@ export function SlotJumpTrigger({
         <button
           type="button"
           aria-label={label}
+          data-worktree-card-pill={pill}
           className={cn(
             'cursor-pointer rounded-[5px] outline-none hover:bg-foreground/10 focus-visible:ring-1 focus-visible:ring-ring',
             className

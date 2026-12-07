@@ -65,10 +65,10 @@ export function buildLineageRowProjection(
   newCardStyle: boolean,
   statusLane = newCardStyle,
   // Compact lines (as under a bot) stack flush in normal flow, with no gaps between rows.
-  // `v2`: Minimal (v2) cards, which have no leading status lane and wider inner padding.
+  // `v2`: Minimal (v2) calm cards: one-line rows stacked flush on a tight nesting step, no family band.
   { compactLine = false, v2 = false }: { compactLine?: boolean; v2?: boolean } = {}
 ) {
-  const rowGap = compactLine ? 0 : 6
+  const rowGap = compactLine || v2 ? 0 : 6
   const frames: LineageRowFrame[] = []
   const stack: number[] = []
   const isGrouped = groupBy !== 'none'
@@ -109,12 +109,12 @@ export function buildLineageRowProjection(
             FLUSH_CARD_CONTENT_PULLBACK -
             (statusLane ? NEW_CARD_STYLE_STATUS_LANE_EXTRA_PULLBACK : 0)
         )
-        const childInlineOffset = v2 ? 10 : LINEAGE_CHILDREN_INLINE_OFFSET
+        const childInlineOffset = v2 ? 2 : LINEAGE_CHILDREN_INLINE_OFFSET
         left = ancestor.left + WORKTREE_CARD_SURFACE_LEFT_INSET + padding + childInlineOffset
         right = ancestor.right
         // Why: v1 already carries pb-1.5 + border below its toggle; v2 starts the tree line below the card.
         const firstChildGap = !newCardStyle ? 6 : v2 ? 4 : 0
-        before = compactLine ? 0 : parent === index - 1 ? firstChildGap : 4
+        before = compactLine || v2 ? 0 : parent === index - 1 ? firstChildGap : 4
       } else if (row.type === 'folder-workspace') {
         const geometry = getFolderWorkspaceRowGeometry({
           experimentalNewWorktreeCardStyle: newCardStyle,
@@ -158,7 +158,7 @@ export function buildLineageRowProjection(
     for (let index = 0; index < frames.length; index += 1) {
       const frame = frames[index]
       if (frame.end > index && !compactLine) {
-        frames[frame.end].closing += 7
+        frames[frame.end].closing += v2 ? 2 : 7
       }
       const next = frames[index + 1]
       frame.after = next?.root === frame.root ? 0 : rowGap
@@ -192,7 +192,7 @@ export function buildLineageRowProjection(
       frame.guides = {
         rails,
         branch,
-        // Why: v2 has no leading status lane, so a parent stem would slice through line 2 text.
+        // Why: v2 rows are one line with no line 2, so the rail alone carries the tree.
         stem: hasChildren && !v2 ? guideX(index + 1) : null
       }
     }
