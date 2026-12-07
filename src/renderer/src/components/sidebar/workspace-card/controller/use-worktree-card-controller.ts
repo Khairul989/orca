@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useContext } from 'react'
 import { useWorkspaceReferenceDetails } from '../review/use-workspace-reference-details'
 import { getReadonlyWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import { summarizeWorkspaceReviewChecks } from '../../../../../../shared/workspace-attachments/workspace-review-checks'
@@ -13,6 +13,9 @@ import { useWorktreeCardReviewDetails } from '../details/use-worktree-card-revie
 import { useWorktreeCardSecondaryDetails } from '../details/use-worktree-card-secondary-details'
 import { useWorktreeCardWorkspaceActions } from './use-worktree-card-workspace-actions'
 import { useAutoNameFailure } from '../identity/use-auto-name-failure'
+import { CalmSidebarListContext } from '../template/calm-list-context'
+import { useAppStore } from '@/store'
+import { selectIsSleepingWorktree } from '../../workspace-actions/sleep/use-worktree-sleep-state'
 
 export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
   const { worktree, repo, compactLine, renameRowKey } = props
@@ -181,9 +184,15 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
     settings: foundation.settings
   })
 
+  const calmList = useContext(CalmSidebarListContext)
+  const calmSleeping = useAppStore(
+    (state) => calmList && selectIsSleepingWorktree(state, worktree.id)
+  )
   return {
     ...props,
     ...foundation,
+    calmList,
+    calmSleeping,
     ...review,
     ...linked,
     setTitleRenaming,

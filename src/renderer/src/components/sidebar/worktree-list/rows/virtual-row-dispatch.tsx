@@ -30,6 +30,8 @@ import {
 } from './notice-rows'
 import { renderWorktreeItemRow, type WorktreeItemRowContext } from './item-row'
 import { LineageGuides } from './lineage-guides'
+import { renderSectionTrayBackdrops } from './section-tray-backdrops'
+import { CalmSidebarListContext } from '../../workspace-card/template/calm-list-context'
 import { renderWorktreeSectionHeaderRow } from './SectionHeader'
 import { getCollapsibleSectionHeaderKeys } from './header-event-guards'
 import type { SectionHeaderRowContext } from './section-header-row-context'
@@ -357,11 +359,21 @@ export function renderWorktreeVirtualRows(
 ): React.JSX.Element {
   return (
     <>
+      {renderSectionTrayBackdrops(
+        {
+          enabled: ctx.newCardStyleV2 && ctx.groupBy !== 'none',
+          renderRows: ctx.renderRows,
+          firstHeaderIndex: ctx.firstHeaderIndex
+        },
+        virtualItems
+      )}
       {renderActiveFamilyBackdrops(ctx, virtualItems)}
-      {virtualItems.map((vItem) => {
-        const row = ctx.renderRows[vItem.index]
-        return row ? renderWorktreeVirtualRow(ctx, row, vItem, t) : null
-      })}
+      <CalmSidebarListContext.Provider value={ctx.newCardStyleV2}>
+        {virtualItems.map((vItem) => {
+          const row = ctx.renderRows[vItem.index]
+          return row ? renderWorktreeVirtualRow(ctx, row, vItem, t) : null
+        })}
+      </CalmSidebarListContext.Provider>
     </>
   )
 }
